@@ -1,0 +1,72 @@
+# 6" rack ITX test bench with an ATX PSU inside, plus mini racks E (10" and 6")
+
+Parametric, generatively designed 3D-printable parts for a small homelab, all generated with Python and
+sliced for a Bambu Lab A1 mini (180 x 180 bed). Spanish notes: [LEEME.md](LEEME.md) and
+[rack_E_imprimir/LEEME.md](rack_E_imprimir/LEEME.md).
+
+![Real 3U print](makerworld/imagenes/20_real_3U_three_quarter.jpg)
+
+## What's here
+
+| Folder / files | What it is |
+|---|---|
+| `makerworld/3mf`, `makerworld/stl` | The ITX test bench: 2U and 3U, closed or open sides. 170 x 170 mm footprint, one piece, no supports. Same as the [MakerWorld listing](https://makerworld.com/es/models/3769215). |
+| `itx_testbench_atx_*.3mf` | The same benches as Bambu Studio projects (Spanish names: `abierto` = open sides). |
+| `rack_E_imprimir/` | Rack E: a closed 10" (6U, 4 pieces) and 6" (4U, 2 pieces) mini rack with gyroid walls, split to fit the A1 mini. |
+| `makerworld/texto_makerworld.md` | The full listing text (English and Spanish): features, bill of materials, printing notes. |
+| `src/` | The generators (see below). |
+| `*.png`, `*.jpg`, `makerworld/imagenes/` | Renders, design studies and real photos. |
+
+### The test bench
+
+A mini-ITX board on top, a standard ATX PSU inside, and a front that takes 2U or 3U of 6" rack panels (152.4 mm,
+EIA holes, M5 inserts), flush with the frame. Every 6" panel and module from [bay2rack](https://bay2rack.pages.dev/)
+screws straight on.
+
+| Version | Height | PETG | Time |
+|---|---|---|---|
+| 2U, closed sides | 99.9 mm | 143.5 g | 4 h 51 min |
+| 3U, closed sides | 144.4 mm | 197.5 g | 6 h 23 min |
+| 2U, open sides | 99.9 mm | 124.2 g | 4 h 14 min |
+| 3U, open sides | 144.4 mm | 167.1 g | 5 h 28 min |
+
+A1 mini, 0.4 nozzle, Bambu PETG HF, 0.24 mm layers, 4 walls, 15 % gyroid, printed upside down without supports.
+
+### How the side walls were designed
+
+![Generative process](makerworld/imagenes/11_generative_process.png)
+
+2D topology optimisation (SIMP) of each wall on a 1 mm grid (`src/simp.py`, problem set-up in `src/bench.py`):
+
+1. Fixed solid regions (top ring, front rack post, rear edge) and fixed voids (cable window, PSU clearance).
+2. Four load cases at once: board and cooler weight on the ring, side pushes forwards and backwards, pressing and
+   plugging on the rack panels. Supports at the bottom corners.
+3. 25 % of the material for the side walls, 35 % for the rear wall.
+4. Each iteration: finite-element analysis (Q4 plane stress), sensitivities, optimality-criteria update (penalty 3).
+5. 145 iterations in 5 cycles (40 + 25 + 25 + 25 + 30) with Heaviside projection beta = 1, 2, 4, 8, 16: from a grey
+   cloud of load paths to clean bars.
+6. A 4 mm density filter (bars of about 8 mm or wider) and a Langelaar additive-manufacturing filter, so every bar
+   is printable at 45 degrees with the part upside down.
+7. The density map is smoothed, turned into an outline with 45 degree overhangs and extruded with manifold3d.
+
+![Iterations](makerworld/imagenes/12_iterations.gif)
+
+## Regenerating
+
+Python 3.12 with `numpy scipy shapely manifold3d scikit-image contourpy matplotlib pillow`.
+Slicing uses the Bambu Studio CLI (`src/slice.py`, path at the top) and renders use Blender (`src/render.py`).
+
+```
+python src/bench.py 2          # test bench 2U (3 for 3U; add --abierto for open sides)
+python src/proceso.py          # images of the generative process
+python src/rack_e.py 10 6      # rack E pieces -> rack_E_imprimir/*.stl
+python src/rack_e.py 10 6 --solo-laminar   # sliced .3mf
+python src/rack_e_render.py    # rack_E_despiece.png
+```
+
+Intermediate results are cached in `build/` (not in the repository).
+
+## License
+
+[CC BY-NC-SA 4.0](LICENSE): share and adapt with attribution, non-commercial, same license.
+The rack panels and modules in the photos come from bay2rack (CC BY-NC-SA 4.0) and are not included.

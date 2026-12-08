@@ -1,0 +1,23 @@
+# caches and intermediate results (2 GB): regenerate with the scripts in src/
+build/
+__pycache__/
+*.pyc
+# render that includes a third-party model
+comparativa.png
+# lids and bridges are not part of this release
+itx_testbench_atx_tapa_*
+itx_testbench_atx_puente*
+hueso*.png
+hueso*.jpg
+tapa*.png
+tapa*.jpg
+visera*.png
+visera*.jpg
+tornillos_planta.png
+src/tapa*.py
+src/hueso*.py
+src/puentes.py
+# compares against a third-party model
+src/compare.py
+# duplicate zips of the rack E files
+rack_E_imprimir/zip/
