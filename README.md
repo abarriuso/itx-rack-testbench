@@ -1,10 +1,16 @@
 # 6" rack ITX test bench with an ATX PSU inside, plus mini racks E (10" and 6")
 
-Parametric, generatively designed 3D-printable parts for a small homelab, all generated with Python and
-sliced for a Bambu Lab A1 mini (180 x 180 bed). Spanish notes: [LEEME.md](LEEME.md) and
-[rack_E_imprimir/LEEME.md](rack_E_imprimir/LEEME.md).
+**A 3D-printed test bench for a mini-ITX board, with a full ATX power supply inside and a 6" rack on the front.** Its walls
+were designed by topology optimisation. The repository also has two closed mini racks (10" and 6"). Everything is
+generated with Python and sliced for a Bambu Lab A1 mini (180 x 180 bed).
 
-![Real 3U print](makerworld/imagenes/20_real_3U_three_quarter.jpg)
+**[→ Print it from MakerWorld](https://makerworld.com/es/models/3769215)** · [STL](makerworld/stl) · [3MF](makerworld/3mf) · [Sizes and print times](#the-test-bench) · [How it was designed](#how-the-side-walls-were-designed) · [Notas en español](LEEME.md)
+
+| Three-quarter view | Front | Back, with the ATX PSU |
+|:---:|:---:|:---:|
+| ![The printed 3U bench, three-quarter view](makerworld/imagenes/20_real_3U_three_quarter.jpg) | ![The printed 3U bench from the front, with rack panels](makerworld/imagenes/21_real_3U_front.jpg) | ![The printed 3U bench from the back, with the ATX power supply](makerworld/imagenes/23_real_3U_back_ATX_PSU.jpg) |
+
+<sub>The 3U version, printed and in use.</sub>
 
 ## What's here
 
@@ -12,7 +18,7 @@ sliced for a Bambu Lab A1 mini (180 x 180 bed). Spanish notes: [LEEME.md](LEEME.
 |---|---|
 | `makerworld/3mf`, `makerworld/stl` | The ITX test bench: 2U and 3U, closed or open sides. 170 x 170 mm footprint, one piece, no supports. Same as the [MakerWorld listing](https://makerworld.com/es/models/3769215). |
 | `itx_testbench_atx_*.3mf` | The same benches as Bambu Studio projects (Spanish names: `abierto` = open sides). |
-| `rack_E_imprimir/` | Rack E: a closed 10" (6U, 4 pieces) and 6" (4U, 2 pieces) mini rack with gyroid walls, split to fit the A1 mini. |
+| `rack_E_imprimir/` ([notes in Spanish](rack_E_imprimir/LEEME.md)) | Rack E: a closed 10" (6U, 4 pieces) and 6" (4U, 2 pieces) mini rack with gyroid walls, split to fit the A1 mini. |
 | `makerworld/texto_makerworld.md` | The full listing text (English and Spanish): features, bill of materials, printing notes. |
 | `src/` | The generators (see below). |
 | `*.png`, `*.jpg`, `makerworld/imagenes/` | Renders, design studies and real photos. |
