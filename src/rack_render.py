@@ -25,7 +25,7 @@ def gear(p, ox, tag):
 
     def ears(u0, n):
         for sx in (-1, 1):
-            for uu in (u0, u0 + n - 1):
+            for uu in sorted({u0, u0 + n - 1}):   # once on a 1U panel: two screws in one place render black
                 cys.append(dict(name=tag, c=(ox + sx * HS / 2, -3.6, K.ZB + uu * K.U + K.EIA[1]), axis='y', d=9.0, l=1.2,
                                 mat='steel', bevel=0.3))
 
