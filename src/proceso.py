@@ -27,7 +27,7 @@ PDIR = os.path.join(b.OUT, 'proceso')
 NPZ = os.path.join(BUILD, 'proceso')
 RDIR = os.path.join(BUILD, 'blender')
 
-ORANGE, DARK, GREY, LIGHT = '#d4561c', '#2b2b30', '#8a8a92', '#fbf3ee'
+ORANGE, DARK, GREY, LIGHT = '#d4561c', '#2b2b30', '#6a6a72', '#fbf3ee'
 BLUE, RED, GREEN = '#1f6fb4', '#d62728', '#2e8b57'
 PETG = LinearSegmentedColormap.from_list('petg', ['#ffffff', '#f6c7a9', ORANGE, '#7d2e0c'])
 plt.rcParams.update({'font.family': ['Segoe UI', 'DejaVu Sans'], 'font.size': 11, 'axes.edgecolor': GREY,

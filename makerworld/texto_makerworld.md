@@ -208,15 +208,28 @@ cuelgue solo del panel. Mete la bandeja, bájala en los colisos hasta que descan
 | `rack6_itx_bench_ATX_2U_open.3mf` | 2U open sides – A1 mini PETG 0.24 | 124.2 g, 4 h 14 min. 4 walls, 15 % gyroid, no supports, upside down. |
 | `rack6_itx_bench_ATX_3U_open.3mf` | 3U open sides – A1 mini PETG 0.24 | 167.1 g, 5 h 28 min. 4 walls, 15 % gyroid, no supports, upside down. |
 
-## Imágenes (en este orden; la primera es la portada)
+## Imágenes (en este orden)
+
+- Portada: `00_cover_4x3.jpg` y `00_cover_3x4.jpg`
 
 1. `01_3U_front.jpg` – 3U por delante, con paneles de bay2rack
 2. `02_3U_back_ATX_PSU.jpg` – 3U por detrás, con la fuente ATX
 3. `03_3U_part.jpg` – la pieza del 3U sola
-4. `04_2U_front.jpg` · 5. `05_2U_back_ATX_PSU.jpg` · 6. `06_2U_part.jpg`
-7. `07_3U_open_sides.jpg` · 8. `08_2U_open_sides.jpg` – versión con los laterales abiertos
-
+4. `04_2U_front.jpg` – 2U por delante
+5. `05_2U_back_ATX_PSU.jpg` – 2U por detrás
+6. `06_2U_part.jpg` – la pieza del 2U sola
+7. `07_3U_open_sides.jpg` – 3U con los laterales abiertos
+8. `08_2U_open_sides.jpg` – 2U con los laterales abiertos
 9. `09_real_3U_print.jpg` – el 3U impreso de verdad, con paneles de bay2rack (números de serie de la placa y del disco
    pixelados)
 10. `10_real_3U_bay2rack_panels.jpg` – detalle del frontal: bandeja `dev1`, `buttons` y `vent`
+11. `11_generative_process.png` – el diseño generativo, paso a paso
+12. `12_iterations.gif` – las 145 iteraciones, animadas
+13. `13_real_3U_back_ATX_PSU.jpg` – el 3U impreso, por detrás
 
+Más fotos del 3U impreso:
+
+- `20_real_3U_three_quarter.jpg` – tres cuartos
+- `21_real_3U_front.jpg` – por delante
+- `22_real_3U_side.jpg` – de lado
+- `23_real_3U_back_ATX_PSU.jpg` – por detrás, con la fuente
