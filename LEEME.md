@@ -132,6 +132,8 @@ Lo he comprobado con la bandeja real exportada de bay2rack (`build/bay2rack_dev1
 
 ![El final de la bandeja del disco, apoyado en la repisa de la pared trasera](render_3U_apoyos_disco.png)
 
+En los renders, la bandeja es una réplica simplificada con las mismas medidas.
+
 ## Material
 
 - 2U: 12 insertos M5 (6,4 × 9,5) en los postes; 3U: 18. Solo hacen falta los de los agujeros que uses.
