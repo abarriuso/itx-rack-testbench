@@ -6,22 +6,25 @@ generated with Python and sliced for a Bambu Lab A1 mini (180 x 180 bed).
 
 **[→ Print it from MakerWorld](https://makerworld.com/es/models/3769215)** · [STL](makerworld/stl) · [3MF](makerworld/3mf) · [Sizes and print times](#the-test-bench) · [How it was designed](#how-the-side-walls-were-designed) · [Notas en español](LEEME.md)
 
-| Three-quarter view | Front | Back, with the ATX PSU |
-|:---:|:---:|:---:|
-| ![The printed 3U bench, three-quarter view](makerworld/imagenes/20_real_3U_three_quarter.jpg) | ![The printed 3U bench from the front, with rack panels](makerworld/imagenes/21_real_3U_front.jpg) | ![The printed 3U bench from the back, with the ATX power supply](makerworld/imagenes/23_real_3U_back_ATX_PSU.jpg) |
+<p align="center">
+  <img src="makerworld/imagenes/20_real_3U_three_quarter.jpg" width="60%" alt="The printed 3U bench, three-quarter view"><br>
+  <img src="makerworld/imagenes/21_real_3U_front.jpg" width="49%" alt="The printed 3U bench from the front, with rack panels">
+  <img src="makerworld/imagenes/23_real_3U_back_ATX_PSU.jpg" width="49%" alt="The printed 3U bench from the back, with the ATX power supply">
+</p>
 
-<sub>The 3U version, printed and in use.</sub>
+<sub>The 3U version, printed and in use: three-quarter view, front, and back with the ATX PSU.</sub>
 
 ## What's here
 
-| Folder / files | What it is |
-|---|---|
-| `makerworld/3mf`, `makerworld/stl` | The ITX test bench: 2U and 3U, closed or open sides. 170 x 170 mm footprint, one piece, no supports. Same as the [MakerWorld listing](https://makerworld.com/es/models/3769215). |
-| `itx_testbench_atx_*.3mf` | The same benches as Bambu Studio projects (Spanish names: `abierto` = open sides). |
-| `rack_E_imprimir/` ([notes in Spanish](rack_E_imprimir/LEEME.md)) | Rack E: a closed 10" (6U, 4 pieces) and 6" (4U, 2 pieces) mini rack with gyroid walls, split to fit the A1 mini. |
-| `makerworld/texto_makerworld.md` | The full listing text (English and Spanish): features, bill of materials, printing notes. |
-| `src/` | The generators (see below). |
-| `*.png`, `*.jpg`, `makerworld/imagenes/` | Renders, design studies and real photos. |
+- **[`makerworld/3mf`](makerworld/3mf), [`makerworld/stl`](makerworld/stl)**: the ITX test bench, 2U and 3U, closed or open sides.
+  170 x 170 mm footprint, one piece, no supports. Same as the
+  [MakerWorld listing](https://makerworld.com/es/models/3769215).
+- **`itx_testbench_atx_*.3mf`**: the same benches as Bambu Studio projects (Spanish names: `abierto` = open sides).
+- **[`rack_E_imprimir/`](rack_E_imprimir)**: [rack E](#rack-e), a closed 10" and 6" mini rack.
+- **[`makerworld/texto_makerworld.md`](makerworld/texto_makerworld.md)**: the full listing text (English and Spanish):
+  features, bill of materials, printing notes.
+- **[`src/`](src)**: the generators ([see below](#regenerating)).
+- **`*.png`, `*.jpg`, [`makerworld/imagenes/`](makerworld/imagenes)**: renders, design studies and real photos.
 
 ### The test bench
 
@@ -42,6 +45,9 @@ A1 mini, 0.4 nozzle, Bambu PETG HF, 0.24 mm layers, 4 walls, 15 % gyroid, printe
 
 ![Generative process](makerworld/imagenes/11_generative_process.png)
 
+<sub>1: fixed parts, supports and loads. 2, 3, 4: iterations 5, 40 and 145 (final). 5: smoothed outline with 45 degree
+overhangs. 6: the 3D part.</sub>
+
 2D topology optimisation (SIMP) of each wall on a 1 mm grid (`src/simp.py`, problem set-up in `src/bench.py`):
 
 1. Fixed solid regions (top ring, front rack post, rear edge) and fixed voids (cable window, PSU clearance).
@@ -56,6 +62,14 @@ A1 mini, 0.4 nozzle, Bambu PETG HF, 0.24 mm layers, 4 walls, 15 % gyroid, printe
 7. The density map is smoothed, turned into an outline with 45 degree overhangs and extruded with manifold3d.
 
 ![Iterations](makerworld/imagenes/12_iterations.gif)
+
+### Rack E
+
+![Rack E, exploded: the 10" in four pieces, front and back, the 6" in two, and a joint](rack_E_despiece_vista.jpg)
+
+A closed 10" (6U, 4 pieces) and 6" (4U, 2 pieces) mini rack with gyroid walls, split to fit the A1 mini. Left to right:
+the 10" from the front and from the back, the 6", and a joint (tongue plus an M3 screw in a heat-set insert).
+Pieces, weights, times and assembly in the [notes in Spanish](rack_E_imprimir/LEEME.md).
 
 ## Regenerating
 

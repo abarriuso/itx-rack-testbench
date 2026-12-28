@@ -62,7 +62,7 @@ if __name__ == '__main__':
             views.append(dict(out=os.path.join(R.RDIR, f'rack2_{c}_a.png'), show=both, target=(-92, 80, 128),
                               el=19, az=-42, radius=345, res=(1300, 1000)))
             views.append(dict(out=os.path.join(R.RDIR, f'rack2_{c}_b.png'), show=['gear10', f'rack_{c}10'],
-                              target=(p10['XO'] - 20, 95, p10['H'] - 95), el=24, az=-14, radius=215, res=(1300, 1000)))
+                              target=(p10['XO'] - 45, 88, p10['H'] / 2 + 4), el=24, az=-14, radius=255, res=(1300, 1000)))
     R.run_blender(dict(materials=mats, meshes=meshes, boxes=boxes, cylinders=cyls, views=views,
                        samples=int(os.environ.get('SAMPLES', 96))))
     tiles = [Image.open(v['out']) for v in views]

@@ -13,9 +13,10 @@ from PIL import Image, ImageDraw, ImageFont
 sys.path.insert(0, os.path.dirname(__file__))
 import bench as b
 
-BLENDER = r'C:/Program Files/Blender Foundation/Blender 5.2/blender.exe'
+BLENDER = os.environ.get('BLENDER', r'C:/Program Files/Blender Foundation/Blender 5.2/blender.exe')
 BUILD = os.path.join(b.OUT, 'build')
 RDIR = os.path.join(BUILD, 'blender')
+ZOOM = 1.0                                  # the whole bench in the frame (0.85 cuts the near corner of the 3U)
 MATERIALS = {
     'petg': dict(color=(0.80, 0.25, 0.04), rough=0.32, coat=0.15),          # PETG, orange
     'petg_grey': dict(color=(0.10, 0.10, 0.11), rough=0.38, coat=0.1),     # the bay2rack tray
@@ -125,22 +126,29 @@ def font(size, bold=False):
     return ImageFont.load_default()
 
 
+def fit(dr, text, size, width, bold=False):
+    """The font at this size, or smaller if the text would not fit in the width."""
+    while size > 12 and dr.textlength(text, font=font(size, bold)) > width:
+        size -= 2
+    return font(size, bold)
+
+
 def compose(tiles, captions, title, out, sub=None):
     """Tiles (RGBA renders with transparent background) on a light backdrop, one caption under each."""
     ims = [Image.open(t) for t in tiles]
     w, h = ims[0].size
-    top, cap = 110 if sub else 80, 70
+    top, cap = 200 if sub else 130, 120           # the sheets are shown at a fifth of their size: big lettering
     sheet = Image.new('RGB', (w * len(ims), h + top + cap), (245, 245, 247))
     dr = ImageDraw.Draw(sheet)
     for i, (im, c) in enumerate(zip(ims, captions)):
         sheet.paste(im, (i * w, top), im)
-        tw = dr.textlength(c, font=font(30))
-        dr.text((i * w + (w - tw) / 2, top + h + 12), c, fill=(60, 60, 66), font=font(30))
-    tw = dr.textlength(title, font=font(44, True))
-    dr.text(((w * len(ims) - tw) / 2, 18), title, fill=(25, 25, 30), font=font(44, True))
+        f = fit(dr, c, 62, w - 60)
+        dr.text((i * w + (w - dr.textlength(c, font=f)) / 2, top + h + 16), c, fill=(60, 60, 66), font=f)
+    f = fit(dr, title, 84, sheet.width - 60, True)
+    dr.text(((sheet.width - dr.textlength(title, font=f)) / 2, 14), title, fill=(25, 25, 30), font=f)
     if sub:
-        tw = dr.textlength(sub, font=font(28))
-        dr.text(((w * len(ims) - tw) / 2, 70), sub, fill=(90, 90, 96), font=font(28))
+        f = fit(dr, sub, 60, sheet.width - 60)
+        dr.text(((sheet.width - dr.textlength(sub, font=f)) / 2, 114), sub, fill=(90, 90, 96), font=f)
     sheet.save(out)
     print(out)
 
@@ -166,9 +174,9 @@ if __name__ == '__main__':
         c = (85, 85, H / 2)
         rad = 0.5 * np.sqrt(170 ** 2 + 170 ** 2 + H ** 2)
         views = [
-            dict(out=os.path.join(RDIR, f'{nu}U{suf}_front.png'), show=all_, target=c, el=20, az=-118, radius=rad),
-            dict(out=os.path.join(RDIR, f'{nu}U{suf}_rear.png'), show=all_, target=c, el=24, az=52, radius=rad),
-            dict(out=os.path.join(RDIR, f'{nu}U{suf}_part.png'), show=['bench'], target=c, el=22, az=-140, radius=rad),
+            dict(out=os.path.join(RDIR, f'{nu}U{suf}_front.png'), show=all_, target=c, el=20, az=-118, radius=rad, zoom=ZOOM),
+            dict(out=os.path.join(RDIR, f'{nu}U{suf}_rear.png'), show=all_, target=c, el=24, az=52, radius=rad, zoom=ZOOM),
+            dict(out=os.path.join(RDIR, f'{nu}U{suf}_part.png'), show=['bench'], target=c, el=22, az=-140, radius=rad, zoom=ZOOM),
         ]
         if nu >= 3 and not suf:   # inside the top bay: the tray resting on the ledges, seen from the back through the window
             views.append(dict(out=os.path.join(RDIR, f'{nu}U_ledges.png'), show=['bench', 'tray', 'hdd'],
@@ -178,14 +186,14 @@ if __name__ == '__main__':
         s = stats.get(f'{nu}U{suf}', {})
         tiles = [v['out'] for v in views[:3]]
         caps = ['frontal: rack de 6" (bay2rack)', 'trasera: fuente ATX',
-                'solo la pieza: laterales abiertos, celosia generativa' if suf else
-                'solo la pieza: celosia generativa por fuera, piel por dentro']
+                'la pieza: laterales abiertos, solo celosía' if suf else
+                'la pieza: celosía por fuera, piel por dentro']
         compose(tiles, caps, f'ITX test bench ATX {nu}U' + (' laterales abiertos' if suf else '') + f'  -  170 x 170 x {H:.1f} mm',
                 os.path.join(b.OUT, f'render_{nu}U{suf}.png'),
                 f'{s.get("grams", "?")} g de PETG, {s.get("time", "?")} (A1 mini 0.4, capa 0.24, sin soportes)' if s else None)
         if nu >= 3 and not suf:
-            compose([views[3]['out']], ['corte por x = 85, visto de lado: el final de la bandeja dev1 apoyado en la repisa (x = 130)'],
-                    'Disco de 3,5" en el 3U: apoyo trasero', os.path.join(BUILD, 'render_3U_apoyos_disco.png'))
+            compose([views[3]['out']], ['corte por x = 85: el final de la bandeja, en la repisa'],
+                    'Disco de 3,5" en el 3U: apoyo trasero', os.path.join(b.OUT, 'render_3U_apoyos_disco.png'))
     # ---- comparison: the original and the examples alone, same camera and scale
     if not suf and os.path.exists(os.path.join(BUILD, 'original_object_1.model')):
         V, F = original_mesh()

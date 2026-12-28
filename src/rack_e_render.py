@@ -72,11 +72,11 @@ if __name__ == '__main__':
     p10 = K.geo('10')
     zs = E.zseam(p10)
     views = [dict(out=os.path.join(R.RDIR, 'rackE_a.png'), show=['e10', 'hw10'], target=(-22, 85, 190), el=18, az=-38,
-                  radius=265, res=(1200, 1300)),
+                  radius=265, zoom=1.0, res=(1200, 1300)),
              dict(out=os.path.join(R.RDIR, 'rackE_b.png'), show=['e10', 'hw10'], target=(-22, 85, 190), el=20, az=52,
-                  radius=265, res=(1200, 1300)),
+                  radius=265, zoom=1.0, res=(1200, 1300)),
              dict(out=os.path.join(R.RDIR, 'rackE_c.png'), show=['e6', 'hw6'], target=(OX6, 85, 140), el=18, az=-38,
-                  radius=185, res=(1200, 1300)),
+                  radius=185, zoom=1.0, res=(1200, 1300)),
              dict(out=os.path.join(R.RDIR, 'rackE_d.png'), show=['det', 'hwdet'], target=(112, 450 + 92, zs + 8), el=13,
                   az=-32, radius=92, res=(1200, 1300))]
     R.run_blender(dict(materials=mats, meshes=meshes, boxes=[], cylinders=cyls, views=views,
@@ -87,13 +87,13 @@ if __name__ == '__main__':
     sheet = Image.new('RGB', (w * 4, top + h + cap), (245, 245, 247))
     dr = ImageDraw.Draw(sheet)
     title = 'Rack E ligero para la A1 mini: 10" en 4 piezas, 6" en 2'
-    f = R.font(62, True)
-    dr.text(((sheet.width - dr.textlength(title, font=f)) / 2, 36), title, fill=(25, 25, 30), font=f)
+    f = R.font(100, True)
+    dr.text(((sheet.width - dr.textlength(title, font=f)) / 2, 14), title, fill=(25, 25, 30), font=f)
     caps = ['10": despiece por delante', '10": por detrás (columna y cintura)', '6": dos piezas', 'Unión: lengüeta + M3 en inserto']
     for i, im in enumerate(tiles):
         sheet.paste(im, (i * w, top), im)
-        f = R.font(40)
-        dr.text((i * w + (w - dr.textlength(caps[i], font=f)) / 2, top + h + 30), caps[i], fill=(70, 70, 76), font=f)
+        f = R.font(64)
+        dr.text((i * w + (w - dr.textlength(caps[i], font=f)) / 2, top + h + 18), caps[i], fill=(70, 70, 76), font=f)
     out = os.path.join(b.OUT, 'rack_E_despiece.png')
     sheet.save(out)
     sheet.resize((2400, sheet.height * 2400 // sheet.width)).save(os.path.join(b.OUT, 'rack_E_despiece_vista.jpg'), quality=88)

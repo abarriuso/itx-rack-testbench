@@ -3,6 +3,10 @@
 Rack de 10" (6U) en 4 piezas y de 6" (4U) en 2. Está cerrado por los lados, el suelo y la trasera; ventila por el techo
 de giroide y por la rejilla de 120 mm, donde se puede atornillar un ventilador.
 
+![Despiece del rack E](../rack_E_despiece_vista.jpg)
+
+De izquierda a derecha: el de 10" por delante y por detrás, el de 6" y el detalle de una unión.
+
 ## Piezas
 
 | Archivo | Se imprime |

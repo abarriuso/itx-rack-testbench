@@ -5,19 +5,23 @@ A1 mini) y más altos para que quepa una fuente ATX (150 × 86 × 140 mm):
 
 | | Alto | Frontal | Detrás de los paneles |
 |---|---|---|---|
-| `itx_testbench_atx_2U` | 99,9 mm | 2U de rack de 6" | 23 mm de fondo delante de la fuente (paneles finos) |
-| `itx_testbench_atx_3U` | 144,4 mm | 3U de rack de 6" | las 2U de abajo, 23 mm; la U de arriba, una bahía de fondo completo encima de la fuente |
+| **2U** | 99,9 mm | 2U de rack de 6" | 23 mm de fondo delante de la fuente (paneles finos) |
+| **3U** | 144,4 mm | 3U de rack de 6" | las 2U de abajo, 23 mm; la U de arriba, una bahía de fondo completo encima de la fuente |
 
 
 Laminado con el mismo perfil (A1 mini 0,4, Bambu PETG HF, capa 0,24 mm, 4 perímetros, giroide 15 %, sin soportes):
 
-| | Original (SFX) | 2U (ATX) | 3U (ATX) | 2U abierto | 3U abierto |
-|---|---|---|---|---|---|
-| Medidas | 170 × 170 × 77 | 170 × 170 × 99,9 | 170 × 170 × 144,4 | 170 × 170 × 99,9 | 170 × 170 × 144,4 |
-| Volumen de la pieza | 258 cm³ | 136 cm³ | 189 cm³ | 119 cm³ | 162 cm³ |
-| PETG | 175,5 g | 143,5 g | 197,5 g | **124,2 g** | 167,1 g |
-| Tiempo | 5 h 26 min | 4 h 51 min | 6 h 23 min | **4 h 14 min** | 5 h 28 min |
-| Perímetros en voladizo | 32 min | 3 s | 11 s | 4 s | 11 s |
+| Versión | Volumen | PETG | Tiempo |
+|---|---|---|---|
+| Original (SFX) | 258 cm³ | 175,5 g | 5 h 26 min |
+| 2U | 136 cm³ | 143,5 g | 4 h 51 min |
+| 3U | 189 cm³ | 197,5 g | 6 h 23 min |
+| 2U abierto | 119 cm³ | **124,2 g** | **4 h 14 min** |
+| 3U abierto | 162 cm³ | 167,1 g | 5 h 28 min |
+
+Los perímetros en voladizo llevan 32 min en el original y unos segundos en estas (2U: 3 s; 3U: 11 s;
+2U abierto: 4 s; 3U abierto: 11 s). Todas miden 170 × 170 mm de planta; de alto, 77 mm el original, 99,9 el 2U y
+144,4 el 3U.
 
 Respecto a la versión anterior, con los laterales abiertos, son +15 g y +24 min en el 2U y +26 g y +45 min en el 3U.
 Casi todo es la piel de los laterales: sin ella, el 2U pesaría unos 24 g menos. Los biseles son de una sola cara a
@@ -29,8 +33,15 @@ Comprobado en los cuatro:
 - Cero interferencias con la fuente ATX, los paneles y la zona de los módulos.
 - En el 3U, tampoco con la bandeja del disco.
 
-![2U](render_2U.png)
-![3U](render_3U.png)
+**2U**
+
+![2U: frontal, trasera y pieza sola](render_2U.png)
+
+**3U**
+
+![3U: frontal, trasera y pieza sola](render_3U.png)
+
+De izquierda a derecha: el frontal con los paneles, la trasera con la fuente ATX y la pieza sola.
 
 ### Versión con los laterales abiertos
 
@@ -42,8 +53,13 @@ trasera, el aro, los insertos y, en el 3U, las repisas del disco.
 - Es algo menos rígida a cortante (la piel trabaja como un panel) y la fuente se ve por los lados.
 - Los cables pueden salir por cualquier hueco de la celosía, no solo por la ventana.
 
-![2U abierto](render_2U_abierto.png)
-![3U abierto](render_3U_abierto.png)
+**2U abierto**
+
+![2U abierto: frontal, trasera y pieza sola](render_2U_abierto.png)
+
+**3U abierto**
+
+![3U abierto: frontal, trasera y pieza sola](render_3U_abierto.png)
 
 ## Qué cambia respecto al original
 
@@ -114,7 +130,7 @@ Lo he comprobado con la bandeja real exportada de bay2rack (`build/bay2rack_dev1
 - **Impresión**: el canto de arriba de cada repisa (4 × 7 mm) es lo único que se imprime en el aire. Se imprime bien;
   si sale algún hilo, se quita con una cuchilla. El resto de la repisa va a 45°.
 
-![Apoyos del disco](build/render_3U_apoyos_disco.png)
+![El final de la bandeja del disco, apoyado en la repisa de la pared trasera](render_3U_apoyos_disco.png)
 
 ## Material
 
@@ -154,8 +170,9 @@ Los parámetros están al principio:
 - `RMIN`: grosor mínimo de las barras.
 - `T_SKIN` / `T_TRUSS`: piel y relieve de los laterales.
 - `BEVEL_SIDE` / `BEVEL_REAR`: biseles. `R_CLOSE`: empalmes. `CORNER_R` / `EDGE_C`: esquinas y chaflanes.
-- `DEV1_D` y `LEDGE_*`: las repisas del disco. La optimización tarda unos
-minutos y se guarda en `build/*.npz`; bórralos para repetirla.
+- `DEV1_D` y `LEDGE_*`: las repisas del disco.
+
+La optimización tarda unos minutos y se guarda en `build/*.npz`; bórralos para repetirla.
 
 Diseño nuevo: del original solo se conservan las medidas exteriores en planta y la posición de los agujeros ITX, que
 son estándar.
