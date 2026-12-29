@@ -153,7 +153,7 @@ En los renders, la bandeja es una réplica simplificada con las mismas medidas.
 
 ## Regenerar o cambiar medidas
 
-`src/bench.py` contiene todo (Python 3 con numpy, scipy, shapely, contourpy y manifold3d):
+`src/bench.py` contiene todo (Python 3.12 con los paquetes de `requirements.txt`: `pip install -r requirements.txt`):
 
 ```
 python src/bench.py 2      # 2U
