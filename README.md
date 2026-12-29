@@ -73,7 +73,7 @@ Pieces, weights, times and assembly in the [notes in Spanish](rack_E_imprimir/LE
 
 ## Regenerating
 
-Python 3.12 with `numpy scipy shapely manifold3d scikit-image contourpy matplotlib pillow`.
+Python 3.12 with the packages in `requirements.txt` (`pip install -r requirements.txt`).
 Slicing uses the Bambu Studio CLI (`src/slice.py`, path at the top) and renders use Blender (`src/render.py`).
 
 ```
