@@ -86,6 +86,9 @@ python src/rack_e_render.py    # rack_E_despiece.png
 
 Intermediate results are cached in `build/` (not in the repository).
 
+On every change, [CI](.github/workflows/ci.yml) checks the published files (`python src/check_files.py`: closed solids that fit
+the bed, 3MF projects with their G-code, no broken links) and regenerates the benches and rack E to compare them.
+
 ## License
 
 [CC BY-NC-SA 4.0](LICENSE): share and adapt with attribution, non-commercial, same license.

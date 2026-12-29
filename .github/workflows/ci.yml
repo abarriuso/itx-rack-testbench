@@ -1,0 +1,72 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  files:
+    name: Published files
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@a309ff8b426b58ec0e2a45f0f869d46889d02405 # v6.2.0
+        with:
+          python-version: "3.12"
+          cache: pip
+      - run: pip install -r requirements.txt ruff==0.17.8
+      - name: Unused code and mistakes
+        run: ruff check src --select E9,F
+      - name: Pieces, projects and links
+        run: python src/check_files.py
+
+  # The generators still give the published pieces with the versions in requirements.txt.
+  regenerate:
+    name: Regenerate ${{ matrix.piece }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - piece: bench 2U
+            run: |
+              python src/bench.py 2
+              python src/check_files.py --built 2
+              python src/bench.py 2 --abierto
+              python src/check_files.py --built 2 --abierto
+          - piece: bench 3U
+            run: |
+              python src/bench.py 3
+              python src/check_files.py --built 3
+              python src/bench.py 3 --abierto
+              python src/check_files.py --built 3 --abierto
+          - piece: rack E
+            run: |
+              python src/rack_e.py 6 10
+              python src/check_files.py --rack 6
+              python src/check_files.py --rack 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@a309ff8b426b58ec0e2a45f0f869d46889d02405 # v6.2.0
+        with:
+          python-version: "3.12"
+          cache: pip
+      - run: pip install -r requirements.txt
+      - run: mkdir -p build
+      - name: Generate and compare
+        run: ${{ matrix.run }}

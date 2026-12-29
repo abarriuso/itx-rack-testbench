@@ -3,19 +3,17 @@
   python src/proceso.py     # repite la optimización del lateral guardando cada iteración (unos 4 min, se guarda
                             # en build/proceso/) y usa el render build/blender/3U_part.png
 """
-import os, sys, json, textwrap
+import os, sys, textwrap
 import numpy as np
 import matplotlib
 matplotlib.use('Agg')
 import matplotlib.pyplot as plt
-from matplotlib.backends.backend_pdf import PdfPages
-from matplotlib.colors import LinearSegmentedColormap, ListedColormap
+from matplotlib.colors import LinearSegmentedColormap
 from matplotlib.path import Path
 from matplotlib.patches import PathPatch, Rectangle, Polygon as MPoly
 from scipy import ndimage
-import shapely
 from shapely.affinity import affine_transform
-from shapely.geometry import box, LineString
+from shapely.geometry import box
 from shapely.geometry.polygon import orient
 from shapely.ops import unary_union
 

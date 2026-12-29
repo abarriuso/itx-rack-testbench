@@ -164,7 +164,6 @@ def concept_A(p):
 
 # ----------------------------------------------------------------------------- B. trabecular (Voronoi) walls and plates
 def seeds(lo, hi, spacing, rng, tries=40000):
-    pts = []
     P = np.empty((0, 2))
     c = rng.uniform(lo, hi, size=(tries, 2))
     for q in c:

@@ -11,8 +11,7 @@ un ventilador de 120 con sus cuatro tetones, peine para cables detrás y huecos 
 """
 import os, sys, json, time
 import numpy as np
-import shapely
-from shapely.geometry import box, Point, Polygon
+from shapely.geometry import box, Polygon
 from shapely.ops import unary_union
 from scipy import ndimage
 
@@ -83,7 +82,7 @@ def chassis(G, p):
 
 def closed_shell(G, p, skin=SKIN):
     """Side skins behind the relief, a back panel with a cable slot, a solid floor, and a grille in the fan ring."""
-    XO, H, ZT = p['XO'], p['H'], p['ZT']
+    XO, H = p['XO'], p['H']
     for sx in (-1, 1):
         s = sl_side(G, sx, (XO - skin[0] - 2, PD - 6, 2), (XO - skin[1] + 2, D - PD + 6, H - 2))
         x, y, z = G.xyz(s)

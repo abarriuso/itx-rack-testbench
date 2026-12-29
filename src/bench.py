@@ -12,7 +12,7 @@ import numpy as np
 import contourpy
 import shapely
 from scipy import ndimage
-from shapely.geometry import Polygon, MultiPolygon, box, Point
+from shapely.geometry import Polygon, box, Point
 from shapely.ops import unary_union
 from manifold3d import Manifold, CrossSection, FillRule, OpType
 
@@ -191,7 +191,6 @@ def rear_problem(d, h):
     ps, pv = rasterise(solid, Xc, Zc), rasterise(void, Xc, Zc)
     ndof = 2 * (nrow + 1) * (ncol + 1)
     xj = np.arange(ncol + 1) * hx
-    zi = H - np.arange(nrow + 1) * hz
     fx = [j for j in range(ncol + 1) if xj[j] <= OPEN_X[0] + 1e-6 or xj[j] >= OPEN_X[1] - 1e-6]
     fixed = np.array([2 * node_ids(nrow, nrow, j) + k for j in fx for k in (0, 1)])
     top = [node_ids(nrow, 0, j) for j in range(ncol + 1)]
