@@ -28,9 +28,11 @@ jobs:
           cache: pip
       - run: pip install -r requirements.txt ruff==0.17.8
       - name: Unused code and mistakes
-        run: ruff check src --select E9,F
+        run: ruff check src tests --select E9,F
       - name: Pieces, projects and links
         run: python src/check_files.py
+      - name: Tests
+        run: python -m unittest discover -s tests
 
   # The generators still give the published pieces with the versions in requirements.txt.
   regenerate:

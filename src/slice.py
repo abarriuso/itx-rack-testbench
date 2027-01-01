@@ -19,21 +19,26 @@ DEFAULTS = {'wall_loops': '4', 'sparse_infill_density': '15%', 'sparse_infill_pa
             'bottom_shell_layers': '3', 'seam_position': 'aligned'}
 
 
+def load(path):
+    with open(path, encoding='utf-8') as f:
+        return json.load(f)
+
+
 def find(kind, name):
     p = os.path.join(ROOT, kind, name + '.json')
     if os.path.exists(p):
         return p
     for f in glob.glob(os.path.join(ROOT, kind, '**', '*.json'), recursive=True):
         try:
-            if json.load(open(f, encoding='utf-8')).get('name') == name:
+            if load(f).get('name') == name:
                 return f
-        except Exception:
-            pass
+        except (OSError, ValueError, AttributeError):
+            pass                                 # not a preset
     raise FileNotFoundError(f'{kind}: {name}')
 
 
 def flat(kind, name):
-    d = json.load(open(find(kind, name), encoding='utf-8'))
+    d = load(find(kind, name))
     if d.get('inherits'):
         base = flat(kind, d['inherits'])
         base.update(d)
@@ -54,7 +59,8 @@ def slice_stl(stl, outdir, project, overrides=None):
     paths = []
     for n, d in (('machine', m), ('process', p), ('filament', f)):
         q = os.path.join(outdir, f'_{n}.json')
-        json.dump(d, open(q, 'w'), indent=1)
+        with open(q, 'w', encoding='utf-8') as out:
+            json.dump(d, out, indent=1)
         paths.append(os.path.abspath(q))
     res = os.path.join(outdir, 'result.json')
     if os.path.exists(res):
@@ -62,10 +68,14 @@ def slice_stl(stl, outdir, project, overrides=None):
     cmd = [os.path.join(BS, 'bambu-studio.exe'), '--arrange', arrange, '--slice', '0',
            '--load-settings', f'{paths[0]};{paths[1]}', '--load-filaments', paths[2],
            '--export-3mf', project, '--outputdir', os.path.abspath(outdir), os.path.abspath(stl)]
-    subprocess.run(cmd, capture_output=True, timeout=900)
-    r = json.load(open(res))
-    for n in ('machine', 'process', 'filament'):
-        os.remove(os.path.join(outdir, f'_{n}.json'))
+    try:
+        run = subprocess.run(cmd, capture_output=True, timeout=900)
+    finally:
+        for q in paths:
+            os.remove(q)
+    if not os.path.exists(res):
+        raise RuntimeError(f'Bambu Studio ended with {run.returncode} and no result: {run.stderr[-500:].decode(errors="replace")}')
+    r = load(res)
     for g in glob.glob(os.path.join(outdir, 'plate_*.gcode')):
         os.remove(g)
     os.remove(res)

@@ -28,9 +28,13 @@ def expect(ok, text):
 
 def read(path, data=None):
     """Triangles of a binary STL, (n, 3, 3)."""
-    data = data or open(path, 'rb').read()
-    n = int(np.frombuffer(data[80:84], '<u4')[0])
-    expect(len(data) == 84 + 50 * n, f'{path}: truncated STL')
+    if data is None:
+        with open(path, 'rb') as f:
+            data = f.read()
+    n = int(np.frombuffer(data[80:84], '<u4')[0]) if len(data) >= 84 else 0
+    if len(data) < 84 or len(data) != 84 + 50 * n:
+        expect(False, f'{path}: truncated STL')
+        n = max(0, min(n, (len(data) - 84) // 50))     # the whole triangles that are there
     rec = np.frombuffer(data[84:84 + 50 * n], dtype=[('n', '<f4', 3), ('v', '<f4', (3, 3)), ('a', '<u2')])
     return rec['v'].astype(float)
 
@@ -54,6 +58,8 @@ def measure(path, data=None):
 
 def stls():
     for path in sorted(glob.glob('makerworld/stl/*.stl') + glob.glob('rack_E_imprimir/*.stl')):
+        if not len(read(path)):
+            continue                            # already reported: there is nothing to measure
         m = measure(path)
         print(f"{path}: {' x '.join(f'{v:.1f}' for v in m['size'])} mm, {m['cm3']:.1f} cm3, open edges {m['holes']}")
         expect(m['cm3'] > 0, f'{path}: inside out or empty')
